@@ -1,0 +1,9 @@
+from typing import Protocol
+
+
+class LoginAttemptLimiter(Protocol):
+    def ensure_allowed(self, client_ip: str, email: str) -> None: ...
+
+    def record_failure(self, client_ip: str, email: str) -> None: ...
+
+    def reset(self, client_ip: str, email: str) -> None: ...

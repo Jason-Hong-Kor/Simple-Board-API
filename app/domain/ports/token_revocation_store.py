@@ -1,0 +1,9 @@
+from typing import Protocol
+
+
+class TokenRevocationStore(Protocol):
+    def revoke(self, jti: str, ttl_seconds: int) -> None: ...
+
+    def is_revoked(self, jti: str) -> bool: ...
+
+    def try_revoke(self, jti: str, ttl_seconds: int) -> bool: ...

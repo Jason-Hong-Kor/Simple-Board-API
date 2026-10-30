@@ -1,0 +1,9 @@
+from typing import Protocol
+
+
+class PasswordHasher(Protocol):
+    def hash_password(self, plain_password: str) -> tuple[str, str]: ...
+
+    def verify(self, plain_password: str, salt: str, password_hash: str) -> bool: ...
+
+    def verify_dummy(self, plain_password: str) -> None: ...
